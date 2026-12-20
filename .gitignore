@@ -1,0 +1,80 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# local sqlite database (schema lives in db/schema.ts, migrations in db/migrations)
+/db/local.db
+/db/local.db-*
+/db/auth-secret.local
+
+# Blueprint demo environment (generated locally via Blueprint Lite, or by
+# lib/blueprint/__tests__/run.ts / lib/environment/__tests__/run.ts's own
+# isolated test databases -- never the founder's real db/demo.db itself)
+/db/demo.db
+/db/demo.db-*
+/db/demo-*.db
+/db/demo-*.db-*
+
+# Simulation environment (Phase 3A -- generated locally via
+# lib/simulation/db.ts, or by lib/simulation/__tests__/run.ts's own
+# isolated test databases -- never the founder's real db/simulation.db itself)
+/db/simulation.db
+/db/simulation.db-*
+/db/simulation-*.db
+/db/simulation-*.db-*
+
+# local file storage for uploaded evidence attachments (see lib/actions/attachments.ts)
+/storage/uploads/
+
+# vercel
+.vercel
+
+# local Claude Code permission settings (machine-specific, not shared)
+/.claude/settings.local.json
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# AI eval "latest run" scratch outputs (npm run ai:eval overwrites these on
+# every local run -- committing them just produces noisy diffs). Deliberately
+# named benchmark/evidence snapshots, e.g. before-sprint19-20-local.*, or
+# sprint19-20-anthropic-sample.md, are NOT matched by this pattern and stay
+# tracked.
+/evals/ai/reports/latest-*.json
+/evals/ai/reports/latest-*.md

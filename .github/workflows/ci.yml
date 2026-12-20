@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  lint-build-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Keep CI isolated from any checked-out/local state and make sessions
+      # stable across the build and Playwright web-server processes.
+      DATABASE_URL: /tmp/housingops-ci.db
+      AUTH_SECRET: housingops-ci-only-session-secret-not-for-production
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browser and system dependencies
+        run: npx playwright install --with-deps chromium
+
+      - name: Prepare local app state
+        run: |
+          mkdir -p db storage/uploads
+          npm run db:migrate
+          npm run db:seed
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Simulation self-test
+        run: npm run simulation:selftest
+
+      - name: Build
+        run: npm run build
+
+      - name: Run e2e tests
+        run: npm run test:e2e
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7

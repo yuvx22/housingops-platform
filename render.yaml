@@ -1,0 +1,35 @@
+# Render Blueprint for HousingOps staging — see docs/STAGING_DEPLOYMENT_RUNBOOK.md
+# for the full runbook this file implements. Import this blueprint from the
+# Render dashboard ("New" -> "Blueprint") to provision the web service with
+# the correct build/start commands, persistent disk, and env var slots
+# pre-wired; secret values still have to be entered by a human (sync: false
+# below), never committed here.
+#
+# Why Render, and why a persistent disk instead of a hosted DB/object-storage
+# migration: docs/DEPLOYMENT_READINESS.md Section 2.
+
+services:
+  - type: web
+    name: housingops-staging
+    runtime: node
+    plan: starter
+    region: oregon
+    branch: main
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start:deploy
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: AUTH_SECRET
+        sync: false
+      - key: DATABASE_URL
+        value: /var/data/local.db
+      - key: UPLOADS_DIR
+        value: /var/data/uploads
+      - key: ANTHROPIC_API_KEY
+        sync: false
+    disk:
+      name: housingops-data
+      mountPath: /var/data
+      sizeGB: 1
