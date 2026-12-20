@@ -13,7 +13,7 @@ const knownLimitations = [
   "Single organization / single pilot cohort — multi-university onboarding is not built yet.",
   "All operational data (inspections, issues, tasks, vendors) is deterministic mock data — no real resident, booking, occupancy, or gender data is stored anywhere, and none should be entered.",
   "The verified inventory (buildings, floors, units, rooms) reflects confirmed structural facts only — no raw StarRez source data or room-space IDs are included.",
-  "AI Notes Assistant, AI Suggestions, and the Supervisor Assistant run on a deterministic local provider unless an Anthropic API key is configured for this environment — responses are consistent and safe, but not the full Claude model unless that key is set.",
+  "AI Notes Assistant, AI Suggestions, and the Supervisor Assistant run on a deterministic local provider unless an Anthropic API key is configured for this environment — responses are consistent and safe, but not the full Anthropic model unless that key is set.",
   "Evidence uploads and the database both live on local disk in this environment — they persist across restarts here, but are not backed by cloud storage.",
   "There is no email or push notification system yet — audit logs, feedback, and reports are reviewed inside the app only.",
 ];

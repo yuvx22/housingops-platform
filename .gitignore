@@ -64,8 +64,6 @@ yarn-error.log*
 # vercel
 .vercel
 
-# local Claude Code permission settings (machine-specific, not shared)
-/.claude/settings.local.json
 
 # typescript
 *.tsbuildinfo
@@ -78,3 +76,4 @@ next-env.d.ts
 # tracked.
 /evals/ai/reports/latest-*.json
 /evals/ai/reports/latest-*.md
+!.env.example

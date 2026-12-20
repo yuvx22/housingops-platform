@@ -2,8 +2,8 @@
 
 A concise account of how the project got here: the major eras, what
 changed in each, why, what was learned, and where that leaves things
-today. This is not a batch-by-batch changelog — see `docs/archive/` and
-git history for that level of detail.
+today. This is not a batch-by-batch changelog — see the project's internal
+development history and git history for that level of detail.
 
 ## 1. Initial MVP (mock data)
 
@@ -127,7 +127,7 @@ from Sprints 25–26 is discarded. See `docs/VISION.md` for the reasoning
 and `docs/ROADMAP.md` for the concrete sequence.
 
 Alongside the pivot, this same effort did a repository-wide housekeeping
-pass: archived pre-Sprint-18 planning documents (`docs/archive/`), retired
+pass: archived pre-Sprint-18 planning documents, retired
 the old file-based work-order process, relocated non-project personal
 files, and untracked regenerated AI-eval scratch output. **Lesson
 learned:** two separate incidents (Sprint 24 and Sprint 26 test runs) each

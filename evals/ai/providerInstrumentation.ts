@@ -15,17 +15,40 @@ export type InstrumentedCall<T> = {
   estimatedCostUsd: number;
 };
 
-// Pricing must be kept in sync with scripts/verify-anthropic.ts's PRICING
-// table (last verified in docs/ai/ANTHROPIC_VERIFICATION.md, 2026-08-21).
-// Claude Opus 4.8: $5.00 / MTok input, $25.00 / MTok output.
+// Pricing must be kept in sync with scripts/verify-anthropic.ts's and
+// scripts/evaluate-ai.ts's PRICING tables. Rates verified against the
+// official Anthropic pricing page (docs/ai/ANTHROPIC_VERIFICATION.md).
+// Keyed by real model ID -- NOT by whatever ANTHROPIC_MODEL happens to be
+// set to, so a misconfigured or unrecognized model can't silently be priced
+// as if it were one of these.
 const PRICING: Record<string, { inputPerMTok: number; outputPerMTok: number }> = {
   "claude-opus-4-8": { inputPerMTok: 5, outputPerMTok: 25 },
+  "claude-opus-5": { inputPerMTok: 5, outputPerMTok: 25 },
+  "claude-sonnet-5": { inputPerMTok: 3, outputPerMTok: 15 },
+  "claude-haiku-4-5": { inputPerMTok: 1, outputPerMTok: 5 },
 };
 
+let warnedUnknownModel = false;
+
+// This wraps calls the live app has already made -- unlike the pre-flight
+// scripts, it must never throw (that would break the AI assistant for an
+// end user over a cost-instrumentation gap). An unrecognized model reports
+// as NaN (surfaces clearly as "unknown" in any sum/report) rather than
+// silently billing it at another model's rate.
 function estimateCost(model: string | undefined, inputTokens: number, outputTokens: number): number {
   if (!model) return 0;
   const rate = PRICING[model];
-  if (!rate) return 0;
+  if (!rate) {
+    if (!warnedUnknownModel) {
+      console.warn(
+        `[providerInstrumentation] No known pricing for model "${model}" -- add it to the PRICING ` +
+          "table in this file (and scripts/verify-anthropic.ts / scripts/evaluate-ai.ts) to restore " +
+          "accurate cost reporting. Reporting cost as NaN for this model in the meantime.",
+      );
+      warnedUnknownModel = true;
+    }
+    return NaN;
+  }
   return (inputTokens / 1_000_000) * rate.inputPerMTok + (outputTokens / 1_000_000) * rate.outputPerMTok;
 }
 

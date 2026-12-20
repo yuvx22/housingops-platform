@@ -70,17 +70,32 @@ const WORST_CASE_OUTPUT_TOKENS_BY_FEATURE: Record<string, number> = {
   "assistant-qa": 512,
 };
 const WORST_CASE_INPUT_TOKENS_PER_SCENARIO = 600; // generous estimate for these short synthetic prompts
-// Claude Opus 4.8 pricing -- kept in sync with
+// Pricing keyed by real model ID -- kept in sync with
 // evals/ai/providerInstrumentation.ts / scripts/verify-anthropic.ts.
-const PRICING = { inputPerMTok: 5, outputPerMTok: 25 };
+const PRICING: Record<string, { inputPerMTok: number; outputPerMTok: number }> = {
+  "claude-opus-4-8": { inputPerMTok: 5, outputPerMTok: 25 },
+  "claude-opus-5": { inputPerMTok: 5, outputPerMTok: 25 },
+  "claude-sonnet-5": { inputPerMTok: 3, outputPerMTok: 15 },
+  "claude-haiku-4-5": { inputPerMTok: 1, outputPerMTok: 5 },
+};
 
-function estimateWorstCaseCost(scenarios: Array<{ feature: string }>): number {
+function estimateWorstCaseCost(scenarios: Array<{ feature: string }>, model: string): number {
+  const rate = PRICING[model];
+  if (!rate) {
+    throw new Error(
+      `No known pricing for model "${model}". This is a pre-flight cost guardrail for a real, billed ` +
+        "run -- it refuses to estimate (and therefore refuses to run) against a model it doesn't have " +
+        "verified pricing for. Add it to the PRICING table in this file (and " +
+        "evals/ai/providerInstrumentation.ts / scripts/verify-anthropic.ts) after confirming the rate " +
+        "on Anthropic's pricing page, then re-run.",
+    );
+  }
   const totalOutputTokens = scenarios.reduce(
     (sum, s) => sum + (WORST_CASE_OUTPUT_TOKENS_BY_FEATURE[s.feature] ?? 0),
     0,
   );
   const totalInputTokens = scenarios.filter((s) => s.feature in WORST_CASE_OUTPUT_TOKENS_BY_FEATURE).length * WORST_CASE_INPUT_TOKENS_PER_SCENARIO;
-  return (totalInputTokens / 1_000_000) * PRICING.inputPerMTok + (totalOutputTokens / 1_000_000) * PRICING.outputPerMTok;
+  return (totalInputTokens / 1_000_000) * rate.inputPerMTok + (totalOutputTokens / 1_000_000) * rate.outputPerMTok;
 }
 
 async function main() {
@@ -135,7 +150,7 @@ async function main() {
       return;
     }
 
-    const worstCase = estimateWorstCaseCost(scenarios);
+    const worstCase = estimateWorstCaseCost(scenarios, process.env.ANTHROPIC_MODEL?.trim() || "unconfigured");
     console.log(
       `Cost guardrail: conservative worst-case estimate for this run is ~$${worstCase.toFixed(4)} across ${scenarios.length} scenario(s). Hard stop: $${HARD_STOP_COST_USD.toFixed(2)}.`,
     );

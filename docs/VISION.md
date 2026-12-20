@@ -70,7 +70,7 @@ navigate a building spatially instead of through nested lists, and to see
 inspection/issue/task status overlaid on the physical structure itself. This is
 explicitly deferred: no 3D library should be added to the project until this is
 scoped and tasked directly. See Section 15 (Digital Twin & Graphical Experience)
-below, and `docs/archive/2026-07-batch-era/GRAPHICAL_EXPERIENCE_ROADMAP.md` for why the current readiness
+below, and an internal historical document (not included in this public release) for why the current readiness
 views are deliberately 2D and what would need to be true before 3D earns its cost.
 
 ### 4. Scroll-Scrub Readiness Journeys
@@ -594,7 +594,7 @@ Long-term plans include two distinct graphical directions, not one:
   unit visualization with readiness, issues, vendor activity, and operational
   status layered on the physical structure. This is the eventual 3D evolution
   of Section 3 above, and of the existing 2D readiness views described in
-  `docs/archive/2026-07-batch-era/GRAPHICAL_EXPERIENCE_ROADMAP.md`.
+  an internal historical document (not included in this public release).
 - **Public/student graphical experience** — a highly polished,
   animated/3D housing exploration experience where prospective or admitted
   students can navigate a property or campus, highlight buildings, explore
@@ -603,7 +603,7 @@ Long-term plans include two distinct graphical directions, not one:
 Both are strategically valuable but should not distract from the
 operational/intelligence foundation (Sections 9–11) prematurely. Neither
 authorizes adding a 3D library or beginning implementation — see
-`docs/archive/2026-07-batch-era/GRAPHICAL_EXPERIENCE_ROADMAP.md` for what would need to be true first.
+an internal historical document (not included in this public release) for what would need to be true first.
 
 ### 16. Operational Knowledge Layer for the Assistant
 

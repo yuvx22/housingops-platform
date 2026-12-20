@@ -14,7 +14,7 @@ list were all fully readable by anyone with the URL, with no login. Only
 their content at all, and they did it as a content-swap on a 200 response,
 not a redirect.
 
-This directly contradicted `docs/archive/2026-07-batch-era/LIVE_STAGING_SUCCESS.md` and
+This directly contradicted an internal historical document (not included in this public release) and
 `docs/STAGING_DEPLOYMENT_RUNBOOK.md` §11.5, both of which describe "sign
 out and confirm `/` redirects back to `/login`" as an already-verified
 behavior. It was not — that claim was corrected as part of this batch (see
@@ -145,5 +145,5 @@ against a live `ANTHROPIC_API_KEY`; confirm which model identifier
 five-role walkthrough against the live, now-authenticated staging site; add
 an external uptime check against `/api/health`; and re-verify (and correct
 if needed) the `/` redirects-to-`/login`-when-signed-out claim in
-`docs/archive/2026-07-batch-era/LIVE_STAGING_SUCCESS.md` and `docs/STAGING_DEPLOYMENT_RUNBOOK.md`
+an internal historical document (not included in this public release) and `docs/STAGING_DEPLOYMENT_RUNBOOK.md`
 §11.5 against the live deployment, not just the local build.

@@ -107,7 +107,7 @@ a **human typing through the inspection form in a browser**, not a
 Playwright script (which fills and submits in well under a second). Actors
 are `user-supervisor` then `user-admin`, both real seeded demo accounts.
 This matches the project's own documented manual-QA convention ("Executed
-live against the running dev server", `docs/archive/2026-07-batch-era/QA_BATCH_7.md`),
+live against the running dev server", an internal historical document (not included in this public release)),
 not the checkout/issues pattern above.
 
 **Confidence this is automated e2e pollution: low. Confidence this is

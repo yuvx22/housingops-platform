@@ -149,7 +149,7 @@ export default function SupervisorChat() {
                 ) : null}
 
                 <p className="mt-3 text-xs uppercase tracking-[0.2em] text-slate-600">
-                  {message.provider === "anthropic" ? "Claude API" : "Local deterministic"}
+                  {message.provider === "anthropic" ? "Anthropic API" : "Local deterministic"}
                 </p>
               </GlassCard>
             );

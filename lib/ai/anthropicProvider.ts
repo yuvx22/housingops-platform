@@ -119,13 +119,19 @@ Never add a space, item, room, count, or resident/student detail that is not pre
 If there are zero exceptions, simply state that none were found.
 If you are unsure how to improve on the reference summary, return it unchanged.`;
 
+function configuredModel(): string {
+  const name = process.env.ANTHROPIC_MODEL?.trim();
+  if (!name) throw new Error("Set ANTHROPIC_MODEL for live requests.");
+  return name;
+}
+
 export class AnthropicNotesProvider implements AiNotesProvider {
   readonly id = "anthropic" as const;
   private readonly client = new Anthropic();
 
   async draftInspectionItems({ notes, availableSpaces }: AiDraftRequestInput): Promise<AiRawDraftItem[]> {
     const response = await this.client.messages.create({
-      model: "claude-opus-4-8",
+      model: configuredModel(),
       max_tokens: 2048,
       system: SYSTEM_PROMPT,
       output_config: {
@@ -155,7 +161,7 @@ export class AnthropicNotesProvider implements AiNotesProvider {
 
   async suggestIssueTask(input: AiIssueTaskSuggestionInput): Promise<AiIssueTaskSuggestion> {
     const response = await this.client.messages.create({
-      model: "claude-opus-4-8",
+      model: configuredModel(),
       max_tokens: 1024,
       system: SUGGESTION_SYSTEM_PROMPT,
       output_config: {
@@ -194,7 +200,7 @@ export class AnthropicNotesProvider implements AiNotesProvider {
 
   async answerOperationalQuestion(input: ChatAnswerInput): Promise<string> {
     const response = await this.client.messages.create({
-      model: "claude-opus-4-8",
+      model: configuredModel(),
       max_tokens: 512,
       system: CHAT_SYSTEM_PROMPT,
       output_config: { effort: "low" },
@@ -220,7 +226,7 @@ export class AnthropicNotesProvider implements AiNotesProvider {
 
   async summarizeInspectionExceptions(input: InspectionExceptionSummaryInput): Promise<string> {
     const response = await this.client.messages.create({
-      model: "claude-opus-4-8",
+      model: configuredModel(),
       max_tokens: 300,
       system: INSPECTION_SUMMARY_SYSTEM_PROMPT,
       output_config: { effort: "low" },

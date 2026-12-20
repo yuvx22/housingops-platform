@@ -481,7 +481,7 @@ export default function NewInspectionForm({
             <p className="text-sm font-semibold text-slate-200">Inspection Summary</p>
             {summary ? (
               <span className="rounded-full bg-slate-800 px-2 py-0.5 text-xs font-medium text-slate-400">
-                {summaryProvider === "anthropic" && !summaryUsedFallback ? "Claude" : "Deterministic"}
+                {summaryProvider === "anthropic" && !summaryUsedFallback ? "Anthropic" : "Deterministic"}
               </span>
             ) : null}
           </div>

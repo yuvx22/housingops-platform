@@ -5,14 +5,14 @@ against the `phase-2/sprint-26-real-onboarding-experiment` checkpoint
 (commit `9c21950`, unmerged into `main`).
 
 This document replaces `docs/architecture/CURRENT_STATE.md`, preserved
-unchanged at `docs/archive/2026-07-batch-era/architecture/CURRENT_STATE.md`.
+unchanged at an internal historical document (not included in this public release).
 That file was last updated for Batch 17 (early August 2026) and predates
 Sprints 18 through 26 entirely; it no longer wins over anything.
 
 **Evidence labels used throughout:**
 - **repository/CI verified** — confirmed by reading the current code or
   running its test suites during this session.
-- **AI-agent verified** — confirmed directly by an AI agent (Claude) via
+- **AI-agent verified** — confirmed directly by an AI agent via
   tool calls (test runs, browser/Playwright checks, direct DB queries)
   during a work session, not merely asserted in a prior document.
 - **founder verified** — confirmed by the founder actually using the
@@ -21,7 +21,7 @@ Sprints 18 through 26 entirely; it no longer wins over anything.
   URL. **Nothing in this document currently carries this label** — the live
   deployment was not re-checked during this housekeeping pass. Treat any
   claim about Render's live state as carried forward from earlier,
-  now-archived reports (`docs/archive/2026-07-batch-era/LIVE_STAGING_SUCCESS.md`),
+  now-archived reports (an internal historical document (not included in this public release)),
   not re-verified today.
 - **planned/not yet verified** — designed or scaffolded, not yet exercised
   end to end.

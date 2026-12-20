@@ -282,7 +282,7 @@ export default function AiNotesAssistant({
       {draftItems.length > 0 ? (
         <div className="mt-4 space-y-4">
           <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
-            {providerUsed === "anthropic" ? "Claude API draft" : "Local deterministic draft"} — edit
+            {providerUsed === "anthropic" ? "Anthropic API draft" : "Local deterministic draft"} — edit
             or remove items, then apply
           </p>
 

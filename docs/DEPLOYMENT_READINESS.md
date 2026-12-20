@@ -5,7 +5,7 @@ every reason HousingOps can't currently sit behind a real staging URL, close the
 ones that are safe to close without touching product behavior, and document the
 rest precisely enough that deploying is a checklist, not a guess. No new product
 module, AI phase, or verified-inventory change is included here — see `docs/ENGINEERING_GUIDELINES.md`
-and `docs/archive/2026-07-batch-era/NEXT_PHASE_STRATEGY.md` Section 4 for why that boundary matters.
+and an internal historical document (not included in this public release) for why that boundary matters.
 
 Everything below was determined by reading the actual code (`db/index.ts`,
 `lib/auth/secret.ts`, `lib/actions/attachments.ts`, the five
@@ -100,7 +100,7 @@ the project root so `db/local.db` and `storage/uploads/` land on durable storage
 Railway is an equally reasonable third option in the same category.
 
 **Why not Vercel**, despite being the "obvious fit for a Next.js App Router
-project" per `docs/archive/2026-07-batch-era/NEXT_PHASE_STRATEGY.md` Section 4: Vercel Functions are
+project" per an internal historical document (not included in this public release): Vercel Functions are
 stateless and largely read-only at runtime, and the build and running function are
 different, ephemeral environments. That breaks all three of: the SQLite database
 file, local-disk evidence uploads, and (per Next's own self-hosting docs,
@@ -108,7 +108,7 @@ file, local-disk evidence uploads, and (per Next's own self-hosting docs,
 cache that this app's `revalidatePath` pattern relies on for correctness. Vercel
 becomes the right choice again **after** a hosted-database + object-storage
 migration (Turso/Postgres + S3-compatible storage) — that's real, scoped work
-(see `docs/archive/work-orders/08-deployment.md`), not something to force into this batch
+(see an internal historical document (not included in this public release)), not something to force into this batch
 just to reach Vercel specifically.
 
 **Why a persistent-disk host instead of that migration, for staging right now:**
@@ -121,7 +121,7 @@ instead of an ephemeral one. This is the lowest-risk way to satisfy "decide the
 best staging deployment path" without also taking on an unrelated backend
 migration's risk in the same batch. The hosted-DB/object-storage migration
 remains the documented next step once staging has proven the app out (Batch 9+,
-per `docs/archive/2026-07-batch-era/NEXT_PHASE_STRATEGY.md` Section 4) — nothing here forecloses it.
+per an internal historical document (not included in this public release)) — nothing here forecloses it.
 
 ### Concrete Render setup (Fly.io/Railway are analogous)
 
@@ -161,7 +161,7 @@ supposed to avoid.
 |---|---|---|---|
 | `AUTH_SECRET` | **Required** in any shared/staging/production deployment. Optional locally. | `lib/auth/secret.ts` | Signs session JWTs. Local fallback auto-generates and writes `db/auth-secret.local`, which requires a writable disk and only makes sense on one developer's own machine. Generate with `openssl rand -hex 32`. |
 | `DATABASE_URL` | Optional — defaults to `./db/local.db`. | `db/index.ts`, `drizzle.config.ts` | SQLite file path. In a deployment, point this at a file on the platform's persistent volume if not using the default relative path (Section 2). |
-| `ANTHROPIC_API_KEY` | Optional everywhere. | `lib/ai/index.ts` | Enables the real Claude API for AI notes drafting, suggestions, and chat. Unset = local deterministic provider, fully offline, no cost, no external call. Safe to leave unset on staging until the real-AI path is deliberately being verified (per `docs/archive/2026-07-batch-era/PROJECT_PROGRESS_AFTER_BATCH_7.md` Section 3, this has not yet been manually tested against the real API). |
+| `ANTHROPIC_API_KEY` | Optional everywhere. | `lib/ai/index.ts` | Enables the real Anthropic API for AI notes drafting, suggestions, and chat. Unset = local deterministic provider, fully offline, no cost, no external call. Safe to leave unset on staging until the real-AI path is deliberately being verified (per an internal historical document (not included in this public release), this has not yet been manually tested against the real API). |
 | *(upload/object storage)* | N/A — no env var exists yet. | `lib/actions/attachments.ts` | Evidence uploads always go to local disk at `storage/uploads`. See Section 1.2 for the persistent-disk requirement this implies, and Section 5 for the object-storage migration that removes it. |
 
 `NODE_ENV` is not something you set by hand — `next build`/`next start` set it to
@@ -192,7 +192,7 @@ flag (`lib/auth/session.ts`).
 - **Database engine (SQLite) and evidence storage (local disk)** are unchanged.
   Section 2 explains why a persistent-disk platform is the correct staging answer
   right now rather than forcing a hosted-DB/object-storage migration into this
-  batch. That migration is real, scoped work for later — `docs/archive/work-orders/08-deployment.md`
+  batch. That migration is real, scoped work for later — an internal historical document (not included in this public release)
   already has the shape of it (Turso/Postgres for the database; any
   S3-compatible bucket for uploads, touching only `lib/actions/attachments.ts`
   and the attachment-serving route per that file's own comments) — worth doing

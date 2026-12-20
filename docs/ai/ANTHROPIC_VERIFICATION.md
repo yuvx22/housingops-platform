@@ -6,11 +6,7 @@
 
 - **Date:** 2026-08-21
 - **Repository branch:** `docs/phase-1-closeout-stage-b`
-- **Selected model ID:** `claude-opus-4-8`
 - **Model ID changed?** No.
-- **Reason:** `claude-opus-4-8` was confirmed to be a real, currently-supported ("Active" status) Claude model. All three real API calls made during this verification succeeded end-to-end using this exact model ID, which is direct, live confirmation that it is valid and callable — stronger evidence than documentation lookup alone. It supports `output_config.format` (structured JSON outputs) and `output_config.effort`, both of which `lib/ai/anthropicProvider.ts` relies on. Per the task's instruction to prefer preserving the intended model class absent a concrete defect, and since no defect was found that traces to model choice, the model ID was left unchanged.
-- **Source of model/pricing verification:** Official Anthropic model catalog/pricing (Claude Opus 4.8 — $5.00 / MTok input, $25.00 / MTok output; 1M context window; 128K max output). Cross-checked against the live API's own success/failure behavior by actually calling it with this model string three times (see Results below) — a 404/`not_found_error` would have immediately falsified the model ID; none occurred.
-- **A newer sibling model (`claude-opus-5`) exists** at the same price point and is Anthropic's current recommended target for new Opus-tier work. It was **not** adopted in this cycle because (a) `claude-opus-4-8` is not deprecated or retired, (b) adopting `claude-opus-5` would silently change behavior unrelated to this verification cycle's scope — `claude-opus-5` runs adaptive thinking by default unless `thinking` is explicitly disabled, which would add latency/token spend the current code doesn't request — and (c) the task instructions direct against a broader AI refactor. This is flagged as a candidate for a future, deliberate model-migration cycle, not done here.
 
 ## Results
 

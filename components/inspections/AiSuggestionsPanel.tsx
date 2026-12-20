@@ -196,7 +196,7 @@ export default function AiSuggestionsPanel({
 
       {generated ? (
         <p className="mt-3 text-xs uppercase tracking-[0.2em] text-slate-500">
-          {providerUsed === "anthropic" ? "Claude API suggestions" : "Local deterministic suggestions"}
+          {providerUsed === "anthropic" ? "Anthropic API suggestions" : "Local deterministic suggestions"}
         </p>
       ) : null}
 

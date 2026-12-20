@@ -49,16 +49,32 @@ function preview(text: string, maxChars = 220): string {
 }
 
 // --- Pricing (verified against official Anthropic model docs) ----------
-// claude-opus-4-8: $5.00 / MTok input, $25.00 / MTok output. See
+// Keyed by real model ID. Must be kept in sync with
+// evals/ai/providerInstrumentation.ts and scripts/evaluate-ai.ts. See
 // docs/ai/ANTHROPIC_VERIFICATION.md "Verification metadata" for the source
-// and date this was checked.
+// and date each rate was checked.
 const PRICING = {
   "claude-opus-4-8": { inputPerMTok: 5, outputPerMTok: 25 },
+  "claude-opus-5": { inputPerMTok: 5, outputPerMTok: 25 },
+  "claude-sonnet-5": { inputPerMTok: 3, outputPerMTok: 15 },
+  "claude-haiku-4-5": { inputPerMTok: 1, outputPerMTok: 5 },
 } as const;
 
-function approxCost(model: string, inputTokens: number, outputTokens: number): number {
+function lookupPricing(model: string): { inputPerMTok: number; outputPerMTok: number } {
   const rate = PRICING[model as keyof typeof PRICING];
-  if (!rate) return NaN;
+  if (!rate) {
+    throw new Error(
+      `No known pricing for model "${model}". This script makes real, billed API calls and refuses ` +
+        "to estimate cost for a model it doesn't have verified pricing for -- add it to the PRICING " +
+        "table in this file (and evals/ai/providerInstrumentation.ts / scripts/evaluate-ai.ts) after " +
+        "confirming the rate on Anthropic's pricing page, then re-run.",
+    );
+  }
+  return rate;
+}
+
+function approxCost(model: string, inputTokens: number, outputTokens: number): number {
+  const rate = lookupPricing(model);
   return (inputTokens / 1_000_000) * rate.inputPerMTok + (outputTokens / 1_000_000) * rate.outputPerMTok;
 }
 
@@ -78,7 +94,7 @@ async function main() {
   console.log("=== HousingOps -- Batch 17 Stage B: Anthropic provider verification ===");
   console.log("This script makes REAL, BILLED Anthropic API calls. Synthetic data only.\n");
 
-  const expectedMaxCost = approxCost("claude-opus-4-8", ESTIMATED_INPUT_TOKENS_TOTAL, WORST_CASE_OUTPUT_TOKENS);
+  const expectedMaxCost = approxCost(process.env.ANTHROPIC_MODEL?.trim() || "unconfigured", ESTIMATED_INPUT_TOKENS_TOTAL, WORST_CASE_OUTPUT_TOKENS);
   console.log(
     `Cost guardrail: conservative worst-case estimate for this run is ~$${expectedMaxCost.toFixed(4)} ` +
       `(assumes all ${WORST_CASE_OUTPUT_TOKENS} max_tokens billed as output across 3 calls). ` +

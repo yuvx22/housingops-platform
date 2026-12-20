@@ -93,7 +93,7 @@ Every grader returns a `score` (0..1) and a human-readable `detail`; a scenario'
 
 ## Latency, tokens, cost
 
-`evals/ai/providerInstrumentation.ts` wraps whichever real `AiNotesProvider` is selected and measures wall-clock latency for every call. For the local deterministic provider this is near-zero and token/cost fields are always zero. For the Anthropic provider it instruments the SDK client's `messages.create` (the same technique `scripts/verify-anthropic.ts` already uses) to capture real `usage.input_tokens`/`usage.output_tokens` and estimates cost from Claude Opus 4.8's published per-token pricing.
+`evals/ai/providerInstrumentation.ts` wraps whichever real `AiNotesProvider` is selected and measures wall-clock latency for every call. For the local deterministic provider this is near-zero and token/cost fields are always zero. For the Anthropic provider it instruments the SDK client's `messages.create` (the same technique `scripts/verify-anthropic.ts` already uses) to capture real `usage.input_tokens`/`usage.output_tokens` and estimates cost from Reference model's published per-token pricing.
 
 ## Running it
 

@@ -50,7 +50,7 @@ real deploy needs:
 Nothing about the database engine, storage engine, or any product page
 changed. `db/index.ts` still opens `better-sqlite3` against `DATABASE_URL`;
 `lib/actions/attachments.ts` still writes to local disk. Batch 9+'s
-hosted-DB/object-storage migration (`docs/archive/work-orders/08-deployment.md`)
+hosted-DB/object-storage migration (an internal historical document (not included in this public release))
 remains untouched and unnecessary for staging.
 
 ---
@@ -67,7 +67,7 @@ differ.
 Vercel Functions are stateless and read-only at runtime, which breaks the
 SQLite file, local-disk uploads, and the on-disk ISR cache this app's
 `revalidatePath` pattern relies on. Vercel becomes viable again only after
-the hosted-DB/object-storage migration in `docs/archive/work-orders/08-deployment.md`.
+the hosted-DB/object-storage migration in an internal historical document (not included in this public release).
 
 ---
 
@@ -227,7 +227,7 @@ If every item above passes, the deploy is confirmed working end-to-end.
 | `AUTH_SECRET` | **Yes** | none (throws if unset and filesystem is read-only) | `openssl rand -hex 32`. Signs session JWTs — see `lib/auth/secret.ts`. |
 | `DATABASE_URL` | Recommended (set by `render.yaml` to `/var/data/local.db`) | `./db/local.db` | SQLite file path. Must be on the persistent disk. |
 | `UPLOADS_DIR` | Recommended (set by `render.yaml` to `/var/data/uploads`) | `./storage/uploads` | Evidence upload storage path. Must be on the persistent disk. New in Batch 13 — see Section 1. |
-| `ANTHROPIC_API_KEY` | No | unset (local deterministic AI provider) | Only set if deliberately verifying the real Claude API path. |
+| `ANTHROPIC_API_KEY` | No | unset (local deterministic AI provider) | Only set if deliberately verifying the real Anthropic API path. |
 | `NODE_ENV` | Set automatically | — | `next build`/`next start` set this; also set explicitly in `render.yaml` for clarity. |
 
 ---
@@ -285,8 +285,8 @@ platform config) — add one of these only if you actually switch platforms.
   long as the mounted volume is (Render disks are durable and back up
   independently of deploys, but this is not S3-grade redundancy).
 - `ANTHROPIC_API_KEY`'s real-API path remains manually unverified in this
-  batch — same caveat as `docs/archive/2026-07-batch-era/PROJECT_PROGRESS_AFTER_BATCH_7.md` Section 3.
-- The hosted-DB/object-storage migration in `docs/archive/work-orders/08-deployment.md`
+  batch — same caveat as an internal historical document (not included in this public release).
+- The hosted-DB/object-storage migration in an internal historical document (not included in this public release)
   remains the correct next step before a real multi-tenant or
   higher-concurrency production deployment — not needed for this staging
   goal.
@@ -348,7 +348,7 @@ the process actually starts.
 
 ## 11. Seeded demo login on Render (Batch 15 fix)
 
-The product walkthrough audit (`docs/archive/2026-07-batch-era/PRODUCT_WALKTHROUGH_AUDIT.md` Section 6)
+The product walkthrough audit (an internal historical document (not included in this public release))
 found that live Render infrastructure was healthy — `/api/health` returned
 200, TLS worked, the dev role switcher was correctly disabled in production —
 but no seeded demo account could sign in. This section documents the root
