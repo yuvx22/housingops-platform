@@ -138,7 +138,28 @@ No code coverage tooling is used in this project; "tests passing" refers to the 
 
 ## Screenshots
 
-See the `screenshots/` directory: dashboard, operations assistant, calendar/task view, inspections, building management, room readiness map, and analytics — all captured against seeded synthetic data.
+All captured locally against seeded synthetic data — no real names, buildings, or records.
+
+**Dashboard**
+![Dashboard](screenshots/dashboard.png)
+
+**AI operations assistant**
+![AI assistant](screenshots/ai-assistant.png)
+
+**Tasks (closest equivalent to a scheduling view — there is no dedicated calendar feature)**
+![Tasks](screenshots/tasks-schedule.png)
+
+**Inspections**
+![Inspections](screenshots/inspections.png)
+
+**Building / unit management**
+![Building management](screenshots/building-management.png)
+
+**Room readiness map**
+![Room readiness](screenshots/room-readiness.png)
+
+**Daily summary (analytics)**
+![Analytics](screenshots/analytics.png)
 
 ## Limitations and future improvements
 
